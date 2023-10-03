@@ -1,4 +1,4 @@
-# Configuration (WIP)
+# Configuration
 Flask-OpenAPI is configured through the use of a dictionary in your Flask application config. The dictionary needs to be called `SWAGGER` in order for Flask-OpenAPI to pick it up.
 
 ## `openapi`
@@ -38,6 +38,19 @@ current_app.config['SWAGGER'] = {
 }
 ```
 
+## `uiversion`
+The `uiversion` key configures the version of Swagger UI Flask-OpenAPI will render when visiting the `/apidocs/`.
+The available values are `2` for v2, `3` for v3, `4` for v4, and `5` for v5. By default, or if an invalid value is set, the `uiversion` will be set to 3.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'uiversion': 5
+}
+```
+
 ## `info`
 The `info` key configures various details of your API that will be displayed in the UI.
 
@@ -60,5 +73,81 @@ current_app.config['SWAGGER'] = {
     'description': 'This is my API',
     'termsOfService': 'https://example.com/terms'
   }
+}
+```
+
+## `specs_route`
+The `specs_route` key will configure the route that the Swagger UI will be served on. By default it is `/apidocs/`.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'specs_route': '/notapidocs/'
+}
+```
+
+## `url_prefix`
+The `url_prefix` key will configure the prefix of the Blueprint that serves the Swagger UI. By default this will be null. This will affect the URL you use to access the Swagger UI.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'url_prefix': '/myurlprefix/'
+}
+```
+
+## `subdomain`
+The `subdomain` key will configure the subdomain of the Blueprint that serves the Swagger UI. By default this will be null. This will affect the URL you use to access the Swagger UI.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'subdomain': 'mysubdomain'
+}
+```
+
+## `basePath`
+The `basePath` key will configure the base path of your API.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'basePath': '/api/v1'
+} 
+```
+
+## `optional_fields`
+The `optional_fields` key will configure fields in your OpenAPI specification files that are considered optional for Flask-OpenAPI to validate with.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'optional_fields': [
+    'components', 
+    'tags', 
+    'paths'
+  ]  
+}
+```
+
+## `doc_dir`
+The `doc_dir` key will configure where Flask-OpenAPI stores the compiled OpenAPI specification file.
+
+### Example:
+```python
+from flask import current_app
+
+current_app.config['SWAGGER'] = {
+  'doc_dir': '/path/to/my/spec.yml'
 }
 ```
