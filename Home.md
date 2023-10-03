@@ -54,7 +54,7 @@ def example_view():
 
 ## Using the Swagger UI
 
-By setting the `swagger_ui` configuration key to `True`, you can enable a web-based User Interface for viewing your API specifications. This UI is based of off `[Swagger UI](https://github.com/swagger-api/swagger-ui)`.
+By setting the `swagger_ui` configuration key to `True`, you can enable a web-based User Interface for viewing your API specifications. This UI is based of off [Swagger UI](https://github.com/swagger-api/swagger-ui).
 
 Once enabled, you can visit the API documentation by going to the `/apidocs/` route of your application.
 
@@ -66,4 +66,4 @@ Flask-OpenAPI provides some configuration keys that can:
 - Add predefined Schemas and Responses
 - Add Security Schemas
 
-See the Configuration page for more information.
+See the [[Configuration]] page for more information.
