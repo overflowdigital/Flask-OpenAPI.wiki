@@ -1,3 +1,2 @@
-* [[Home]]
 * [[Getting Started]]
 * [[Configuration]]
